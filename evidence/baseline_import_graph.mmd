@@ -1,0 +1,9 @@
+flowchart LR
+    n_legacy_backend_py["legacy/backend.py"]
+    n_legacy_backend_py --> n_os["os"]
+    n_legacy_backend_py --> n_sqlite3["sqlite3"]
+    n_legacy_main_py["legacy/main.py"]
+    n_legacy_main_py -.->|import *| n_backend["backend"]
+    n_legacy_main_py --> n_os["os"]
+    n_legacy_main_py --> n_tkinter["tkinter"]
+    n_legacy_main_py -.->|import *| n_tkinter["tkinter"]

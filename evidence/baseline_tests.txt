@@ -1,0 +1,7 @@
+xxxx.............                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_known_defects.py::test_D1_double_quote_in_author_does_not_crash[legacy] - upstream defect
+XFAIL tests/test_known_defects.py::test_D1_injection_cannot_change_query[legacy] - upstream defect
+XFAIL tests/test_known_defects.py::test_D2_wildcard_in_author_name_is_not_a_pattern[legacy] - upstream defect
+XFAIL tests/test_known_defects.py::test_D3_search_by_author_returns_all_matching_authors[legacy] - upstream defect
+13 passed, 4 xfailed in 0.18s

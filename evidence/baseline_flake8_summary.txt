@@ -1,0 +1,16 @@
+2     E203 whitespace before ':'
+1     E231 missing whitespace after ','
+2     E251 unexpected spaces around keyword / parameter equals
+1     E261 at least two spaces before inline comment
+1     E265 block comment should start with '# '
+22    E302 expected 2 blank lines, found 1
+3     E305 expected 2 blank lines after class or function definition, found 1
+1     E306 expected 1 blank line before a nested definition, found 0
+1     E401 multiple imports on one line
+15    E501 line too long (111 > 100 characters)
+2     E711 comparison to None should be 'if cond is None:'
+8     E722 do not use bare 'except'
+2     F401 'os' imported but unused
+2     F403 'from tkinter import *' used; unable to detect undefined names
+48    F405 'author' may be undefined, or defined from star imports: backend, tkinter
+4     W291 trailing whitespace

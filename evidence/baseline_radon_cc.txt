@@ -1,0 +1,27 @@
+legacy/main.py
+    F 49:0 show - A (4)
+    F 15:0 showDisplay - A (3)
+    F 82:0 rmBook - A (2)
+    F 92:0 borrow - A (2)
+    F 105:0 returnB - A (2)
+    F 117:0 deleteDB - A (2)
+    F 23:0 clearDisplay - A (1)
+    F 25:0 showAll - A (1)
+    F 59:0 addBook - A (1)
+legacy/backend.py
+    F 6:0 rebuildDB - A (4)
+    F 51:0 newBook - A (3)
+    F 82:0 author - A (2)
+    F 88:0 genre - A (2)
+    F 39:0 resetDB - A (1)
+    F 45:0 addAuthor - A (1)
+    F 48:0 addGenre - A (1)
+    F 68:0 deleteBook - A (1)
+    F 72:0 searchByName - A (1)
+    F 75:0 searchByAuthor - A (1)
+    F 78:0 searchByGenre - A (1)
+    F 95:0 borrowBook - A (1)
+    F 98:0 returnBook - A (1)
+
+22 blocks (classes, functions, methods) analyzed.
+Average complexity: A (1.7272727272727273)
