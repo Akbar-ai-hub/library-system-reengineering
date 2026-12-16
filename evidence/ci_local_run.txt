@@ -1,0 +1,26 @@
+# Local execution of every step of .github/workflows/ci.yml (2026-12-16T13:25Z)
+== job tests, Python 3.11
+45 passed, 4 xfailed in 0.99s
+== job tests, Python 3.12
+45 passed, 4 xfailed in 0.95s
+== job tests, Python 3.13
+45 passed, 4 xfailed in 1.08s
+== job gui-and-quality (Python 3.12)
+-- full suite under Xvfb, coverage gate 90%
+Required test coverage of 90% reached. Total coverage: 100.00%
+57 passed, 4 xfailed in 1.91s
+-- lint
+flake8 OK (0 violations)
+-- security (bandit -ll: see evidence/after_bandit.txt, "No issues identified")
+no nosec suppressions: OK
+-- complexity gate
+no function with CC > 10: OK
+-- CLI smoke
+53 book(s)
+  23 | Nineteen Eighty-Four - George Orwell - Fiction - Shelf 1A
+1 book(s)
+-- metrics
+{"before_no_gui": 37, "after_no_gui": 72, "before_full": 74, "after_full": 100}
+before/after table written
+== job release (simulated for tag v1.0-refactored)
+   137465                     70 files

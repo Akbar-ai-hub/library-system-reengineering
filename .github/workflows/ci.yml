@@ -35,8 +35,10 @@ jobs:
         run: xvfb-run -a python -m pytest tests -q --cov=library --cov=app --cov-branch --cov-fail-under=90
       - name: Lint gate
         run: flake8 library app.py tests scripts
-      - name: Security gate (no medium/high findings)
-        run: bandit -r library app.py -ll
+      - name: Security gate (no medium/high findings, no suppressions)
+        run: |
+          bandit -r library app.py -ll
+          ! grep -rn "nosec" library app.py
       - name: Complexity gate (no function above CC 10)
         run: |
           radon cc library app.py -n C -s | tee cc.txt
