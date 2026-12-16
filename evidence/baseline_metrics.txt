@@ -1,0 +1,16 @@
+{
+  "label": "before",
+  "files": 2,
+  "loc": 258,
+  "sloc": 219,
+  "functions": 22,
+  "avg_cc": 1.73,
+  "max_cc": 4,
+  "functions_cc_gt_5": 0,
+  "avg_maintainability_index": 52.4,
+  "min_maintainability_index": 44.8,
+  "flake8_violations": 115,
+  "bandit_low": 3,
+  "bandit_medium": 2,
+  "bandit_high": 0
+}
