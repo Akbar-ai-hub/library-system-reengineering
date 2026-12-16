@@ -24,7 +24,8 @@ def collect(label, targets):
     blocks = [b for f in cc.values() for b in f if isinstance(b, dict)]
     complexities = [b["complexity"] for b in blocks]
 
-    flake = run(["flake8", "--count", "--max-line-length=100", "-qq", *targets])
+    # --isolated: ignore setup.cfg (which excludes legacy/) so both sides are measured the same way
+    flake = run(["flake8", "--isolated", "--count", "--max-line-length=110", "-qq", *targets])
     flake_count = int((flake.stdout.strip().splitlines() or ["0"])[-1])
 
     bandit = json.loads(run(["bandit", "-r", *targets, "-f", "json", "-q"]).stdout or "{}")

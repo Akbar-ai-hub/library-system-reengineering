@@ -2,23 +2,71 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
+
 jobs:
-  baseline:
+  tests:
+    name: Regression tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - name: Characterization, defect, equivalence, CLI tests on legacy AND refactored code
+        run: python -m pytest tests --ignore=tests/gui -q
+
+  gui-and-quality:
+    name: Headless GUI tests + quality gates
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
       - run: pip install -r requirements-dev.txt
-      - name: Characterization tests on upstream code
-        run: python -m pytest tests --impl legacy -q --ignore=tests/gui
-      - name: Upstream GUI defect reproduction (headless)
-        run: xvfb-run -a python -m pytest tests/gui -q
-      - name: Baseline metrics
-        run: python scripts/collect_metrics.py before legacy
+      - name: Full suite incl. legacy and refactored GUI under Xvfb, coverage gate 90%
+        run: xvfb-run -a python -m pytest tests -q --cov=library --cov=app --cov-branch --cov-fail-under=90
+      - name: Lint gate
+        run: flake8 library app.py tests scripts
+      - name: Security gate (no medium/high findings)
+        run: bandit -r library app.py -ll
+      - name: Complexity gate (no function above CC 10)
+        run: |
+          radon cc library app.py -n C -s | tee cc.txt
+          test ! -s cc.txt
+      - name: Smoke test of the CLI on the shipped database
+        run: |
+          cp library.db /tmp/smoke.db
+          python -m library.cli --db /tmp/smoke.db list | tail -1
+          python -m library.cli --db /tmp/smoke.db search name Eighty-Four
+      - name: Metrics before/after
+        run: |
+          python scripts/collect_metrics.py before legacy
+          python scripts/collect_metrics.py after library app.py
+          bash scripts/coverage_summary.sh
+          python scripts/compare_metrics.py | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: baseline-metrics
+          name: metrics
           path: metrics/
+
+  release:
+    name: Package release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [tests, gui-and-quality]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build source archive
+        run: git archive --format=zip --prefix=library-system/ -o library-system-${GITHUB_REF_NAME}.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.ref_name }}
+          path: library-system-*.zip

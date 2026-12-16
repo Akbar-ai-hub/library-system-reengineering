@@ -9,7 +9,7 @@
   "functions_cc_gt_5": 0,
   "avg_maintainability_index": 52.4,
   "min_maintainability_index": 44.8,
-  "flake8_violations": 115,
+  "flake8_violations": 106,
   "bandit_low": 3,
   "bandit_medium": 2,
   "bandit_high": 0
