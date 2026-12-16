@@ -21,7 +21,7 @@ LIBRARY_IMPL=legacy python app.py          # rollback: original upstream GUI, sa
 python -m library.cli list                 # command line, no display needed
 python -m library.cli search author orwell
 python -m library.cli borrow 23 Aigerim
-python -m library.cli seed example.json --rebuild --db fresh.db
+python -m library.cli --db fresh.db seed example.json --rebuild
 ```
 
 ## Reproduce the evidence
