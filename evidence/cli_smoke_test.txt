@@ -1,0 +1,9 @@
+53 book(s)
+  23 | Nineteen Eighty-Four - George Orwell - Fiction - Shelf 1A
+1 book(s)
+ok
+  23 | Nineteen Eighty-Four - George Orwell - Fiction - Shelf 1A  [borrowed]
+  24 | Animal Farm - George Orwell - Satire - Shelf 1A
+  25 | Coming Up for Air - George Orwell - Satire - Shelf 1A
+  26 | The Road to Wigan Pier - George Orwell - Biography - Shelf 1A
+4 book(s)

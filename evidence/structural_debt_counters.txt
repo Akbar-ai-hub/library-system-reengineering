@@ -1,0 +1,2 @@
+legacy: wildcard imports=2, bare except=8, f-string SQL=2
+library: wildcard imports=0, bare except=0, f-string SQL=0

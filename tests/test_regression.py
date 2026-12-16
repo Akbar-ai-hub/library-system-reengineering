@@ -99,9 +99,23 @@ def test_seed_from_example_json(lib):
     assert rows[0] == ("The Blue Umbrella", 1, 1, "1A", "NONE")
 
 
+def test_shipped_database_differs_from_seed_file(upstream_lib):
+    """Finding D7: library.db in the repository is not reproducible from example.json."""
+    titles = [r[0] for r in upstream_lib.searchByName("")]
+    seed = [b[0] for b in json.loads((ROOT / "example.json").read_text())["Books"]]
+    assert sorted(set(seed) - set(titles)) == ["The Tempest"]
+
+
 def test_reads_upstream_database_unchanged(upstream_lib):
     rows = upstream_lib.searchByName("")
     assert len(rows) == 53
     assert rows[0] == ("The Blue Umbrella", 1, 1, "1A", "NONE")
     assert upstream_lib.author(rows[0][1]) == "Ruskin Bond"
     assert [r[0] for r in upstream_lib.searchByName("Eighty")] == ["Nineteen Eighty-Four"]
+
+
+def test_add_author_and_genre_are_reused_by_new_book(lib):
+    lib.addAuthor("Abai Kunanbaiuly")
+    lib.addGenre("Poetry")
+    lib.newBook("Qara Sozder", "Abai Kunanbaiuly", "Poetry", "4D")
+    assert lib.searchByName("Qara") == [("Qara Sozder", 1, 1, "4D", "NONE")]

@@ -1,0 +1,89 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.12
+rootdir: /home/claude/library-system-reengineering
+configfile: setup.cfg
+plugins: cov-7.1.0
+collecting ... collected 61 items
+
+tests/gui/test_legacy_gui_defects.py::test_legacy_gui_lists_all_53_upstream_books PASSED [  1%]
+tests/gui/test_legacy_gui_defects.py::test_legacy_gui_borrow_normal_title_works PASSED [  3%]
+tests/gui/test_legacy_gui_defects.py::test_D4_legacy_gui_cannot_borrow_hyphenated_title PASSED [  4%]
+tests/gui/test_legacy_gui_defects.py::test_D4_legacy_gui_remove_hyphenated_title_only_hides_it PASSED [  6%]
+tests/gui/test_refactored_gui.py::test_lists_all_53_upstream_books_with_same_text PASSED [  8%]
+tests/gui/test_refactored_gui.py::test_D4_fixed_borrow_hyphenated_title_records_borrower PASSED [  9%]
+tests/gui/test_refactored_gui.py::test_D4_fixed_remove_hyphenated_title_deletes_it PASSED [ 11%]
+tests/gui/test_refactored_gui.py::test_return_and_cancelled_borrow PASSED [ 13%]
+tests/gui/test_refactored_gui.py::test_nothing_selected_is_harmless PASSED [ 14%]
+tests/gui/test_refactored_gui.py::test_search_by_author_and_genre PASSED [ 16%]
+tests/gui/test_refactored_gui.py::test_add_dialog_and_clear PASSED       [ 18%]
+tests/gui/test_refactored_gui.py::test_clear_cancelled_keeps_data PASSED [ 19%]
+tests/test_equivalence.py::test_random_workload_identical PASSED         [ 21%]
+tests/test_equivalence.py::test_workload_is_meaningful PASSED            [ 22%]
+tests/test_known_defects.py::test_D1_double_quote_in_author_does_not_crash[legacy] XFAIL [ 24%]
+tests/test_known_defects.py::test_D1_double_quote_in_author_does_not_crash[refactored] PASSED [ 26%]
+tests/test_known_defects.py::test_D1_injection_cannot_change_query[legacy] XFAIL [ 27%]
+tests/test_known_defects.py::test_D1_injection_cannot_change_query[refactored] PASSED [ 29%]
+tests/test_known_defects.py::test_D2_wildcard_in_author_name_is_not_a_pattern[legacy] XFAIL [ 31%]
+tests/test_known_defects.py::test_D2_wildcard_in_author_name_is_not_a_pattern[refactored] PASSED [ 32%]
+tests/test_known_defects.py::test_D3_search_by_author_returns_all_matching_authors[legacy] XFAIL [ 34%]
+tests/test_known_defects.py::test_D3_search_by_author_returns_all_matching_authors[refactored] PASSED [ 36%]
+tests/test_presenter_cli_switch.py::test_row_text_identical_to_upstream_gui_format PASSED [ 37%]
+tests/test_presenter_cli_switch.py::test_rows_keep_book_ids_and_borrowed_flag PASSED [ 39%]
+tests/test_presenter_cli_switch.py::test_invalid_search_field_rejected PASSED [ 40%]
+tests/test_presenter_cli_switch.py::test_describe_dangling_ids_returns_zero PASSED [ 42%]
+tests/test_presenter_cli_switch.py::test_cli_list_and_search PASSED      [ 44%]
+tests/test_presenter_cli_switch.py::test_cli_borrow_return_delete_hyphenated_title PASSED [ 45%]
+tests/test_presenter_cli_switch.py::test_cli_add_and_seed PASSED         [ 47%]
+tests/test_presenter_cli_switch.py::test_switch_defaults_to_refactored_and_allows_rollback PASSED [ 49%]
+tests/test_presenter_cli_switch.py::test_cli_seed_without_rebuild_appends PASSED [ 50%]
+tests/test_regression.py::test_new_book_creates_author_and_genre_once[legacy] PASSED [ 52%]
+tests/test_regression.py::test_new_book_creates_author_and_genre_once[refactored] PASSED [ 54%]
+tests/test_regression.py::test_search_by_name_returns_rows_in_insert_order[legacy] PASSED [ 55%]
+tests/test_regression.py::test_search_by_name_returns_rows_in_insert_order[refactored] PASSED [ 57%]
+tests/test_regression.py::test_search_is_case_insensitive[legacy] PASSED [ 59%]
+tests/test_regression.py::test_search_is_case_insensitive[refactored] PASSED [ 60%]
+tests/test_regression.py::test_author_lookup_is_case_insensitive_on_insert[legacy] PASSED [ 62%]
+tests/test_regression.py::test_author_lookup_is_case_insensitive_on_insert[refactored] PASSED [ 63%]
+tests/test_regression.py::test_search_by_author_and_genre[legacy] PASSED [ 65%]
+tests/test_regression.py::test_search_by_author_and_genre[refactored] PASSED [ 67%]
+tests/test_regression.py::test_borrow_and_return[legacy] PASSED          [ 68%]
+tests/test_regression.py::test_borrow_and_return[refactored] PASSED      [ 70%]
+tests/test_regression.py::test_borrow_with_empty_person_as_gui_does[legacy] PASSED [ 72%]
+tests/test_regression.py::test_borrow_with_empty_person_as_gui_does[refactored] PASSED [ 73%]
+tests/test_regression.py::test_delete_book[legacy] PASSED                [ 75%]
+tests/test_regression.py::test_delete_book[refactored] PASSED            [ 77%]
+tests/test_regression.py::test_delete_removes_all_books_with_same_title[legacy] PASSED [ 78%]
+tests/test_regression.py::test_delete_removes_all_books_with_same_title[refactored] PASSED [ 80%]
+tests/test_regression.py::test_reset_db_keeps_tables_but_removes_rows[legacy] PASSED [ 81%]
+tests/test_regression.py::test_reset_db_keeps_tables_but_removes_rows[refactored] PASSED [ 83%]
+tests/test_regression.py::test_rebuild_db_recreates_empty_schema[legacy] PASSED [ 85%]
+tests/test_regression.py::test_rebuild_db_recreates_empty_schema[refactored] PASSED [ 86%]
+tests/test_regression.py::test_seed_from_example_json[legacy] PASSED     [ 88%]
+tests/test_regression.py::test_seed_from_example_json[refactored] PASSED [ 90%]
+tests/test_regression.py::test_shipped_database_differs_from_seed_file[legacy] PASSED [ 91%]
+tests/test_regression.py::test_shipped_database_differs_from_seed_file[refactored] PASSED [ 93%]
+tests/test_regression.py::test_reads_upstream_database_unchanged[legacy] PASSED [ 95%]
+tests/test_regression.py::test_reads_upstream_database_unchanged[refactored] PASSED [ 96%]
+tests/test_regression.py::test_add_author_and_genre_are_reused_by_new_book[legacy] PASSED [ 98%]
+tests/test_regression.py::test_add_author_and_genre_are_reused_by_new_book[refactored] PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+app.py                     10      0      2      0   100%
+library/__init__.py         0      0      0      0   100%
+library/cli.py             61      0     10      0   100%
+library/config.py           4      0      0      0   100%
+library/db.py              14      0      4      0   100%
+library/gui.py             90      0     18      0   100%
+library/legacy_api.py      37      0      0      0   100%
+library/models.py          15      0      0      0   100%
+library/presenter.py       16      0      2      0   100%
+library/repository.py      52      0      4      0   100%
+library/services.py        36      0      4      0   100%
+-------------------------------------------------------------------
+TOTAL                     335      0     44      0   100%
+Required test coverage of 90% reached. Total coverage: 100.00%
+======================== 57 passed, 4 xfailed in 1.84s =========================

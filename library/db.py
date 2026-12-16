@@ -1,7 +1,6 @@
 """Connection and schema. Same tables/columns as upstream, so existing library.db files work unchanged."""
 import sqlite3
 
-TABLES = ("books", "authors", "genres")
 SCHEMA = (
     "CREATE TABLE IF NOT EXISTS authors(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)",
     "CREATE TABLE IF NOT EXISTS genres(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)",
@@ -26,6 +25,7 @@ def create_schema(conn):
 
 def rebuild(conn):
     """Drop and recreate all tables (upstream rebuildDB without bare 'except: pass')."""
-    for table in TABLES:
-        conn.execute(f"DROP TABLE IF EXISTS {table}")  # nosec B608 - fixed table names, no user input
+    for statement in ("DROP TABLE IF EXISTS books", "DROP TABLE IF EXISTS authors",
+                      "DROP TABLE IF EXISTS genres"):
+        conn.execute(statement)
     create_schema(conn)

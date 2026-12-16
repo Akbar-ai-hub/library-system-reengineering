@@ -1,0 +1,16 @@
+{
+  "label": "after",
+  "files": 10,
+  "loc": 584,
+  "sloc": 401,
+  "functions": 80,
+  "avg_cc": 1.54,
+  "max_cc": 3,
+  "functions_cc_gt_5": 0,
+  "avg_maintainability_index": 77.4,
+  "min_maintainability_index": 53.2,
+  "flake8_violations": 0,
+  "bandit_low": 0,
+  "bandit_medium": 0,
+  "bandit_high": 0
+}
