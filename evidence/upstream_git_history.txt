@@ -1,0 +1,21 @@
+--- bf7bb8d 2021-11-16 Abhinav Sinha : Merge branch 'main' of https://github.com/AbhiSinha08/Library-Manangement-System-GUI Merge remote repo
+--- feee482 2021-11-16 Abhinav Sinha : Add MIT License
+
+21	0	LICENSE
+--- 6e89edf 2021-09-14 Abhinav Sinha : Update backend.py
+
+1	2	backend.py
+--- da989be 2021-09-14 Abhinav Sinha : Update main.py
+
+1	2	main.py
+--- 89617fe 2021-08-11 Abhinav Sinha : Fixed window size
+
+13	4	main.py
+--- 77605f0 2021-08-11 Abhinav Sinha : Initial Commit
+
+9	0	README.md
+112	0	backend.py
+58	0	example.json
+-	-	icon.png
+-	-	library.db
+139	0	main.py
